@@ -1,0 +1,53 @@
+{
+  "name": "mundo-laboral-radio",
+  "version": "1.0.0",
+  "description": "Automatizador de Radio - Mundo Laboral Radio",
+  "author": "Mundo Laboral Radio",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable",
+    "dist:nsis": "electron-builder --win nsis",
+    "dist:all": "electron-builder --win portable nsis"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "build": {
+    "appId": "com.mundolaboral.radio",
+    "productName": "Mundo Laboral Radio",
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "icon": "assets/logo.png",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "CarlosFernando1971Agui",
+        "repo": "automatizador-de-radio"
+      }
+    ],
+    "files": [
+      "main.js",
+      "preload.js",
+      "radio-paths.js",
+      "updater.js",
+      "index.html",
+      "assets/**/*"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  }
+}
